@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bubble Lab 🧪 - Trà Sữa Độc Quyền (đã sửa lỗi ảnh)</title>
+  <link rel="stylesheet" href="./css/bootstrap.min.css" />
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    .hero-section{
+      min-height: 70vh;
+      display: grid;
+      place-items: center;
+      background-image: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), url('./img/banner.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      text-align: left;
+      padding-top: 88px; 
+    }
+    .menu-gallery-item{position:relative;border-radius:14px;overflow:hidden}
+    .menu-gallery-item img{width:100%;height:320px;object-fit:cover;display:block}
+    .menu-overlay{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.1)); color:#fff;opacity:0;transition:.25s; padding:16px; display:flex; flex-direction:column; justify-content:flex-end}
+    .menu-gallery-item:hover .menu-overlay{opacity:1}
+    .btn.btn-sm{background:#ffc107;color:#000;font-weight:700}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-lg">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">The Bubble Lab 🧪</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Về chúng tôi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why-us">Lý do chọn</a></li>
+          <li class="nav-item">
+            <a class="nav-link text-warning fw-bold" href="#order-form-section" id="cart-icon">
+              <i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container" data-aos="fade-down">
+      <p class="text-warning fw-bold mb-2">Thử nghiệm vị giác của bạn</p>
+      <h1 class="display-3 fw-bold">Nghệ Thuật Pha Chế Trà Sữa</h1>
+      <p class="lead mb-4">Mỗi ly trà sữa là một công thức độc quyền. Khám phá hương vị hoàn toàn mới.</p>
+      <a href="#menu" class="btn btn-warning btn-lg fw-bold shadow-lg me-3">KHÁM PHÁ MENU</a>
+    </div>
+  </section>
+
+  <section id="menu" class="container py-5">
+    <h2 class="section-title text-center mb-5">Thực Đơn Độc Quyền</h2>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in">
+        <div class="menu-gallery-item">
+          <img src="./img/kemmananhduong.jpg" alt="Trà Sữa Kem Mặn" loading="lazy">
+          <div class="menu-overlay">
+            <h5 class="fw-bold">Kem Mặn Ánh Dương</h5>
+            <p class="mb-2">Trà đen thượng hạng cùng lớp foam kem mặn béo ngậy.</p>
+            <p class="fw-bold text-warning">65.000 VNĐ</p>
+            <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal" data-item-name="Kem Mặn Ánh Dương" onclick="prepareOrderModal(this)">Chọn & Đặt</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+        <div class="menu-gallery-item">
+          <img src="./img/dautaydam.jpg" alt="Trà Dâu Tây Dầm" loading="lazy">
+          <div class="menu-overlay">
+            <h5 class="fw-bold">Thí Nghiệm Dâu Tây Dầm</h5>
+            <p class="mb-2">Dâu tây tươi được dầm thủ công, chua ngọt bùng nổ.</p>
+            <p class="fw-bold text-warning">69.000 VNĐ</p>
+            <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal" data-item-name="Thí Nghiệm Dâu Tây Dầm" onclick="prepareOrderModal(this)">Chọn & Đặt</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+        <div class="menu-gallery-item">
+          <img src="./img/trasua.jpg" alt="Trà Sữa Tiramisu" loading="lazy">
+          <div class="menu-overlay">
+            <h5 class="fw-bold">Trà Sữa Tiramisu Cacao</h5>
+            <p class="mb-2">Vị cà phê nhẹ, phô mai Mascarpone và bột Cacao nguyên chất.</p>
+            <p class="fw-bold text-warning">72.000 VNĐ</p>
+            <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal" data-item-name="Trà Sữa Tiramisu Cacao" onclick="prepareOrderModal(this)">Chọn & Đặt</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+        <div class="menu-gallery-item">
+          <img src="./img/trabuoi.jpg" alt="Trà Bưởi Hồng" loading="lazy">
+          <div class="menu-overlay">
+            <h5 class="fw-bold">Giải Phẫu Bưởi Hồng</h5>
+            <p class="mb-2">Nước ép bưởi hồng tươi, topping dừa non giòn sật.</p>
+            <p class="fw-bold text-warning">59.000 VNĐ</p>
+            <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal" data-item-name="Giải Phẫu Bưởi Hồng" onclick="prepareOrderModal(this)">Chọn & Đặt</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+        <div class="menu-gallery-item">
+          <img src="./img/matcha.jpg" alt="Matcha Thạch" loading="lazy">
+          <div class="menu-overlay">
+            <h5 class="fw-bold">Matcha Vô Trùng</h5>
+            <p class="mb-2">Matcha Nhật Bản nguyên chất, kết hợp thạch phô mai.</p>
+            <p class="fw-bold text-warning">65.000 VNĐ</p>
+            <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal" data-item-name="Matcha Vô Trùng" onclick="prepareOrderModal(this)">Chọn & Đặt</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="500">
+        <div class="menu-gallery-item">
+          <img src="./img/tralaisua.jpg" alt="Trà Lài Sữa" loading="lazy">
+          <div class="menu-overlay">
+            <h5 class="fw-bold">Trà Lài Sữa Cổ Điển</h5>
+            <p class="mb-2">Hương lài thanh khiết, sữa tươi tinh tế.</p>
+            <p class="fw-bold text-warning">49.000 VNĐ</p>
+            <button class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal" data-item-name="Trà Lài Sữa Cổ Điển" onclick="prepareOrderModal(this)">Chọn & Đặt</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="order-form-section" class="py-5">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Xác Nhận Đơn Hàng & Giao Hàng</h2>
+      <div class="row justify-content-center">
+
+        <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+          <div class="card shadow-sm h-100">
+            <div class="card-header bg-warning text-dark fw-bold fs-5">
+              <i class="fas fa-shopping-basket me-2"></i> Giỏ Hàng Của Bạn
+            </div>
+            <div class="card-body">
+              <div id="cart-items-display" class="alert alert-warning text-center border-0 p-3">
+                Vui lòng chọn món từ Menu ở trên.
+              </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center bg-light">
+              <span class="fw-bold fs-5 text-dark">TỔNG CỘNG:</span>
+              <h4 class="fw-bold text-danger mb-0" id="final-total-price">0 VNĐ</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="card shadow-lg h-100">
+            <div class="card-header bg-dark text-white fw-bold fs-5">
+              <i class="fas fa-motorcycle me-2"></i> Thông Tin Giao Hàng
+            </div>
+            <div class="card-body">
+              <form onsubmit="handleOrderSubmission(event)" id="delivery-form">
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Họ và Tên</label>
+                    <input type="text" class="form-control" placeholder="Nguyễn Văn A" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Số điện thoại</label>
+                    <input type="tel" class="form-control" placeholder="090 123 4567" required />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Địa chỉ chi tiết</label>
+                  <input type="text" class="form-control" placeholder="Số nhà, đường, phường/xã..." required />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Ghi chú (Tùy chọn)</label>
+                  <textarea class="form-control" rows="2" placeholder="Ví dụ: Giao ngoài cổng, không bấm chuông..."></textarea>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label">Phương thức thanh toán</label>
+                  <select class="form-select">
+                    <option>Thanh toán khi nhận hàng (COD)</option>
+                    <option>Chuyển khoản ngân hàng</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-dark w-100 btn-lg mt-3">HOÀN TẤT ĐẶT HÀNG</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why-us" class="container-fluid py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title text-center mb-5">Tại Sao Chọn The Bubble Lab?</h2>
+      <div class="row text-center">
+        <div class="col-md-4 mb-4" data-aos="fade-up">
+          <i class="fas fa-flask fa-3x text-warning mb-3"></i>
+          <h5 class="fw-bold">Công Thức Độc Quyền</h5>
+          <p class="text-muted">Pha chế bằng công thức riêng, đảm bảo hương vị không thể tìm thấy ở nơi khác.</p>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+          <h5 class="fw-bold">Nguyên Liệu Tự Nhiên</h5>
+          <p class="text-muted">100% trà tươi và trái cây theo mùa, không hương liệu nhân tạo.</p>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <i class="fas fa-rocket fa-3x text-danger mb-3"></i>
+          <h5 class="fw-bold">Giao Hàng Siêu Tốc</h5>
+          <p class="text-muted">Giao hàng tận nơi trong vòng 30 phút, đảm bảo ly trà sữa luôn tươi mới.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container my-5 text-center">
+    <h2 class="section-title mb-3">Liên Hệ Trực Tiếp</h2>
+    <p>Hotline Đặt hàng: <span class="fw-bold text-danger fs-5">0558 854 403</span></p>
+    <p class="text-muted">Địa chỉ: 57 Vuon Lai Street, Phu Tho Hoa Ward, Ho Chi Minh City</p>
+  </section>
+
+  <footer class="text-center bg-dark text-white py-4">
+    <div class="container">
+      <p>© 2025 The Bubble Lab | Giao hàng siêu tốc! 🚀</p>
+    </div>
+  </footer>
+
+  <!--chọn món -->
+  <div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title" id="orderModalLabel">Tùy Chọn Món: <span id="itemNameDisplay"></span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="itemOptionsForm">
+            <div class="mb-3">
+              <label class="form-label fw-bold">1. Chọn Size</label>
+              <div class="btn-group w-100" role="group">
+                <input type="radio" class="btn-check" name="size" id="sizeM" value="M (Giá chuẩn)" checked>
+                <label class="btn btn-outline-secondary" for="sizeM">M (Giá chuẩn)</label>
+                <input type="radio" class="btn-check" name="size" id="sizeL" value="L (+10k)">
+                <label class="btn btn-outline-secondary" for="sizeL">L (+10.000 VNĐ)</label>
+              </div>
+            </div>
+
+            <div class="mb-3 row">
+              <div class="col-md-6">
+                <label class="form-label fw-bold">2. Tùy chọn Đường</label>
+                <select class="form-select" name="sugar">
+                  <option selected>50% Đường</option>
+                  <option>70% Đường</option>
+                  <option>100% Đường</option>
+                  <option>0% Đường</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-bold">3. Tùy chọn Đá</label>
+                <select class="form-select" name="ice">
+                  <option selected>70% Đá</option>
+                  <option>50% Đá</option>
+                  <option>100% Đá</option>
+                  <option>Không đá</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">4. Thêm Topping (Tùy chọn)</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="Trân Châu Hoàng Gia (+5k)" id="top1" name="topping">
+                <label class="form-check-label" for="top1">Trân Châu Hoàng Gia (+5.000 VNĐ)</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="Pudding Trứng (+7k)" id="top2" name="topping">
+                <label class="form-check-label" for="top2">Pudding Trứng (+7.000 VNĐ)</label>
+              </div>
+            </div>
+
+            <input type="hidden" id="selectedItemName" name="selectedItemName">
+            <hr>
+            <p class="fw-bold text-center">Tóm tắt: <span id="itemSummary" class="text-danger"></span></p>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn btn-warning fw-bold" onclick="addToCartFromModal()">Thêm vào Giỏ hàng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
